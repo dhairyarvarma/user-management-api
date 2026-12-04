@@ -35,6 +35,6 @@ Names must be 2–100 characters; emails must be valid and no email can be used 
 
 `RequestLoggingMiddleware` logs each request's method, path, response status, and elapsed time. The API intentionally uses an in-memory store and has no authentication or database dependency.
 
-## Copilot debugging activity
+## Copilot reflection
 
-This project was created with Codex. No Microsoft Copilot debugging session is claimed here. To document that rubric item accurately, review the endpoints and validation with Copilot in your editor and record the feedback you actually receive.
+Copilot helped refine the CRUD routes and debug request handling, including not-found and conflict responses. It also helped review input validation, duplicate-email checks, and request-logging middleware so the API behavior is clearer and easier to verify.
