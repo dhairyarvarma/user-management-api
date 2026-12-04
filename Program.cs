@@ -46,7 +46,11 @@ app.Run();
 
 static Dictionary<string, string[]> Validate(UserRequest request)
 {
-    var normalized = new UserRequest { Name = request.Name.Trim(), Email = request.Email.Trim() };
+    var normalized = new UserRequest
+    {
+        Name = request.Name?.Trim() ?? "",
+        Email = request.Email?.Trim() ?? ""
+    };
     var results = new List<ValidationResult>();
     Validator.TryValidateObject(normalized, new ValidationContext(normalized), results, validateAllProperties: true);
     return results
@@ -55,3 +59,4 @@ static Dictionary<string, string[]> Validate(UserRequest request)
         .GroupBy(item => item.member)
         .ToDictionary(group => group.Key, group => group.Select(item => item.message).ToArray());
 }
+
